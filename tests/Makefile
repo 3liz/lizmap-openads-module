@@ -90,9 +90,10 @@ install-plugins: dirs
 		--entrypoint /bin/bash \
 		3liz/qgis-map-server:$(QGIS_VERSION_TAG) \
 		-c "\
-		    echo "https://packages.3liz.org/pub/server-plugins-repository/unstable/plugins.[VERSION].xml" > /tmp/sources-plugin-manager.list; \
+		    echo 'https://plugins.qgis.org/plugins/plugins.xml?qgis=[VERSION]' > /tmp/sources-plugin-manager.list; \
 		    qgis-plugin-manager update; \
-		    qgis-plugin-manager install 'Lizmap server'"
+		    qgis-plugin-manager install 'Lizmap server'; \
+		    qgis-plugin-manager upgrade"
 
 shell:
 	docker compose exec -u ${LIZMAP_USER} lizmap /bin/sh -l

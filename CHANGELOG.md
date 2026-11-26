@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+### Added
+
+* Support of Lizmap Web Client version 3.10, 3.8 minimum
+
+### Fixed
+
+* Deprecation notice with PHP 8.4
+
 ## 1.1.3 - 2025-09-30
 
 ### Added

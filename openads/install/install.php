@@ -1,4 +1,8 @@
 <?php
+
+use Jelix\Installer\Module\API\InstallHelpers;
+use Jelix\Installer\Module\Installer;
+
 /**
  * @author    3liz
  * @copyright 2022 3liz
@@ -7,10 +11,7 @@
  *
  * @license    GPL 3
  */
-class openadsModuleInstaller extends  \Jelix\Installer\Module\Installer
+class openadsModuleInstaller extends Installer
 {
-    public function install(Jelix\Installer\Module\API\InstallHelpers $helpers)
-    {
-
-    }
+    public function install(InstallHelpers $helpers) {}
 }

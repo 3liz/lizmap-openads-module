@@ -1,6 +1,9 @@
 <?php
 
-include \jApp::getModulePath('openads') . 'controllers/apiController.php';
+use openADS\Dossiers;
+use openADS\Utils;
+
+include jApp::getModulePath('openads') . 'controllers/apiController.php';
 
 class dossiersCtrl extends apiController
 {
@@ -9,7 +12,7 @@ class dossiersCtrl extends apiController
     private $layer_name = 'dossiers_openads';
 
     /**
-     * @var \openADS\Dossiers
+     * @var Dossiers
      */
     private $dossier;
 
@@ -50,7 +53,7 @@ class dossiersCtrl extends apiController
         }
 
         // Utils (sql class)
-        $utils = new \openADS\Utils();
+        $utils = new Utils();
 
         // Get Profile for  database connexion
         $profile = $utils->getProfile($this->lizmap_project, $this->layer_name);
@@ -76,7 +79,7 @@ class dossiersCtrl extends apiController
         $this->id_dossier = $this->param('id_dossier');
 
         // Define class Dossiers
-        $this->dossier = new \openADS\Dossiers($utils, $profile, $schema, $this->id_dossier);
+        $this->dossier = new Dossiers($utils, $profile, $schema, $this->id_dossier);
 
         return array('200', 'success', 'Project is a valid OpenADS project');
     }
@@ -112,7 +115,7 @@ class dossiersCtrl extends apiController
                 // with lizmap 3.5 anymore.
                 $params = json_decode($params, true);
             }
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return $this->apiResponse(
                 '400',
                 'error',

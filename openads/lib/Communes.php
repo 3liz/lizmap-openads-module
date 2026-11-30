@@ -55,8 +55,7 @@ class Communes
     /**
      * Function to get SQL for given method.
      *
-     * @param string     $method
-     * @param null|array $body
+     * @param string $method
      *
      * @return null|string $sql
      */
@@ -78,8 +77,7 @@ class Communes
     /**
      * Function to run some action in the database.
      *
-     * @param string     $method
-     * @param null|array $body
+     * @param string $method
      *
      * @return array
      */
@@ -124,8 +122,7 @@ class Communes
     /**
      * Function to use runDatabaseAction and formatData with given method.
      *
-     * @param string     $method
-     * @param null|array $body
+     * @param string $method
      *
      * @return array
      */

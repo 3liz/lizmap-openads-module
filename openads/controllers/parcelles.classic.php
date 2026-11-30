@@ -1,5 +1,8 @@
 <?php
 
+use openADS\Parcelles;
+use openADS\Utils;
+
 include jApp::getModulePath('openads') . 'controllers/apiController.php';
 
 class parcellesCtrl extends apiController
@@ -52,7 +55,7 @@ class parcellesCtrl extends apiController
         }
 
         // Utils (sql class)
-        $utils = new \openADS\Utils();
+        $utils = new Utils();
 
         // Get Profile for  database connexion
         $profile = $utils->getProfile($this->lizmap_project, $this->layer_name);
@@ -75,7 +78,7 @@ class parcellesCtrl extends apiController
         }
 
         // Parcelles class
-        $this->parcelle = new \openADS\Parcelles($utils, $profile, $schema, $this->ids_list);
+        $this->parcelle = new Parcelles($utils, $profile, $schema, $this->ids_list);
 
         return array('200', 'success', 'Project is a valid OpenADS project');
     }

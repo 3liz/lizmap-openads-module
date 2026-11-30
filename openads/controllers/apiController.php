@@ -131,6 +131,7 @@ class apiController extends jController
      * @param mixed      $http_code
      * @param null|mixed $status
      * @param null|mixed $message
+     *
      * @httpresponse JSON with code, status and message
      *
      * @return jResponseJson
@@ -156,6 +157,7 @@ class apiController extends jController
      *
      * @param array data Array containing the  projects
      * @param mixed $data
+     *
      * @httpresponse JSON with project data
      *
      * @return jResponseJson

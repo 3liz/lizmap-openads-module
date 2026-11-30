@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @author    3liz
  * @copyright 2021 3liz
@@ -47,11 +48,8 @@ class Utils
     /**
      * Get a openads object.
      *
-     * @param string     $key        The object to get. It corresponds to the table name. Ex: parcelles
-     * @param mixed      $get_params Parameters needed for the get SQL
      * @param mixed      $schema
      * @param mixed      $profile
-     * @param mixed      $method
      * @param mixed      $sql
      * @param mixed      $message
      * @param null|mixed $params
@@ -94,6 +92,7 @@ class Utils
         if (!$qgisLayer) {
             return null;
         }
+
         // get profile
         return $qgisLayer->getDatasourceProfile(33);
     }

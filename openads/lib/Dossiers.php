@@ -5,7 +5,7 @@ namespace openADS;
 class dossiers
 {
     /**
-     * @var \openADS\Utils
+     * @var Utils
      */
     protected $utils;
     protected $profile;

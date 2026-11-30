@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @author    3liz
  * @copyright 2011-2021 3liz
@@ -15,7 +16,7 @@ class openadsModuleUpgrader extends jInstallerModule
         // Needed in the upgrade process
         // if the variable $mapping has changed
         $config = method_exists('jApp', 'appSystemPath') ?
-            'config/config.ini.php': 'config_1_6/config.ini.php';
+            'config/config.ini.php' : 'config_1_6/config.ini.php';
 
         $this->createEntryPoint('openads.php', $config, 'openads');
     }

@@ -1,5 +1,8 @@
 <?php
 
+use openADS\Communes;
+use openADS\Utils;
+
 include jApp::getModulePath('openads') . 'controllers/apiController.php';
 
 class communesCtrl extends apiController
@@ -43,7 +46,7 @@ class communesCtrl extends apiController
         }
 
         // Utils (sql class)
-        $utils = new \openADS\Utils();
+        $utils = new Utils();
 
         // Get Profile for  database connexion
         $profile = $utils->getProfile($this->lizmap_project, $this->layer_name);
@@ -66,7 +69,7 @@ class communesCtrl extends apiController
         }
 
         // Parcelles class
-        $this->commune = new \openADS\Communes($utils, $profile, $schema, $this->id_commune);
+        $this->commune = new Communes($utils, $profile, $schema, $this->id_commune);
 
         return array('200', 'success', 'Project is a valid OpenADS project');
     }

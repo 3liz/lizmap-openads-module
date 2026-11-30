@@ -18,7 +18,7 @@ class openadsListener extends jEventListener
         $project = $event->project;
         $p = lizmap::getProject($repository . '~' . $project);
         if (!$p || $project !== 'openads') {
-            \jLog::log('Le module openads nécessite que le projet se nomme "openads"', 'error');
+            jLog::log('Le module openads nécessite que le projet se nomme "openads"', 'error');
 
             return;
         }
@@ -33,7 +33,7 @@ class openadsListener extends jEventListener
                 $jscode = array('console.warn(`La variable "openads_url_ads" doit être définie dans votre projet QGIS.`);');
             }
         } else {
-            \jLog::log('Le module openads nécessite Lizmap 3.5.0 ou 3.4.8 minimum', 'error');
+            jLog::log('Le module openads nécessite Lizmap 3.5.0 ou 3.4.8 minimum', 'error');
 
             return;
         }

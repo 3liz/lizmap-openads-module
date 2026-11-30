@@ -3,6 +3,13 @@ repos:
   rev: 1.4.0
   hooks:
   - id: php-lint-all
+
+- repo: local
+  hooks:
   - id: php-cs-fixer
+    name: PHP CS Fixer
+    # Same version and configuration as the GitHub workflow and the Makefile,
+    # intersection: files excluded by the configuration are not fixed
+    entry: ghcr.io/php-cs-fixer/php-cs-fixer:3.69-php8.1 fix --config .php-cs-fixer.dist.php --allow-risky=yes --path-mode=intersection
+    language: docker_image
     files: \.(php)$
-    args: [--rules=@PSR2]

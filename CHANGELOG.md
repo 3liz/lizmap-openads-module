@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 1.2.0 - 2026-11-30
+
 ### Added
 
 * Support of Lizmap Web Client version 3.10, 3.8 minimum
